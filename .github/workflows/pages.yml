@@ -1,0 +1,42 @@
+name: Deploy su GitHub Pages
+
+# Pubblica il gioco a ogni push sul branch production (o a mano da Actions).
+on:
+  push:
+    branches: [production]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # Solo i file del gioco: gli strumenti offline (tools/) e i documenti restano nel repo.
+      - name: Prepara il sito
+        run: |
+          mkdir -p _site
+          cp index.html app.js style.css _site/
+          cp -r data _site/
+          touch _site/.nojekyll
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

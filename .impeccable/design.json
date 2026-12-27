@@ -1,0 +1,710 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T11:21:39.237263+00:00",
+  "title": "Design System: Guess the Song",
+  "extensions": {
+    "colorMeta": {
+      "bg": {
+        "role": "neutral",
+        "displayName": "Ground",
+        "canonical": "#161819",
+        "oklch": "oklch(20.7% 0.004 229.0)",
+        "tonalRamp": [
+          "oklch(15% 0.004 229.0)",
+          "oklch(26% 0.004 229.0)",
+          "oklch(38% 0.004 229.0)",
+          "oklch(50% 0.004 229.0)",
+          "oklch(62% 0.004 229.0)",
+          "oklch(74% 0.004 229.0)",
+          "oklch(85% 0.004 229.0)",
+          "oklch(95% 0.004 229.0)"
+        ]
+      },
+      "bg-panel": {
+        "role": "neutral",
+        "displayName": "Panel",
+        "canonical": "#1e2021",
+        "oklch": "oklch(24.2% 0.004 228.9)",
+        "tonalRamp": [
+          "oklch(15% 0.004 228.9)",
+          "oklch(26% 0.004 228.9)",
+          "oklch(38% 0.004 228.9)",
+          "oklch(50% 0.004 228.9)",
+          "oklch(62% 0.004 228.9)",
+          "oklch(74% 0.004 228.9)",
+          "oklch(85% 0.004 228.9)",
+          "oklch(95% 0.004 228.9)"
+        ]
+      },
+      "bg-muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#27282a",
+        "oklch": "oklch(27.7% 0.004 264.5)",
+        "tonalRamp": [
+          "oklch(15% 0.004 264.5)",
+          "oklch(26% 0.004 264.5)",
+          "oklch(38% 0.004 264.5)",
+          "oklch(50% 0.004 264.5)",
+          "oklch(62% 0.004 264.5)",
+          "oklch(74% 0.004 264.5)",
+          "oklch(85% 0.004 264.5)",
+          "oklch(95% 0.004 264.5)"
+        ]
+      },
+      "bg-emphasized": {
+        "role": "neutral",
+        "displayName": "Emphasized",
+        "canonical": "#303436",
+        "oklch": "oklch(32.2% 0.007 229.0)",
+        "tonalRamp": [
+          "oklch(15% 0.007 229.0)",
+          "oklch(26% 0.007 229.0)",
+          "oklch(38% 0.007 229.0)",
+          "oklch(50% 0.007 229.0)",
+          "oklch(62% 0.007 229.0)",
+          "oklch(74% 0.007 229.0)",
+          "oklch(85% 0.007 229.0)",
+          "oklch(95% 0.007 229.0)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Border",
+        "canonical": "#303436",
+        "oklch": "oklch(32.2% 0.007 229.0)",
+        "tonalRamp": [
+          "oklch(15% 0.007 229.0)",
+          "oklch(26% 0.007 229.0)",
+          "oklch(38% 0.007 229.0)",
+          "oklch(50% 0.007 229.0)",
+          "oklch(62% 0.007 229.0)",
+          "oklch(74% 0.007 229.0)",
+          "oklch(85% 0.007 229.0)",
+          "oklch(95% 0.007 229.0)"
+        ]
+      },
+      "border-emphasized": {
+        "role": "neutral",
+        "displayName": "Border Emphasized",
+        "canonical": "#424548",
+        "oklch": "oklch(38.9% 0.006 248.0)",
+        "tonalRamp": [
+          "oklch(15% 0.006 248.0)",
+          "oklch(26% 0.006 248.0)",
+          "oklch(38% 0.006 248.0)",
+          "oklch(50% 0.006 248.0)",
+          "oklch(62% 0.006 248.0)",
+          "oklch(74% 0.006 248.0)",
+          "oklch(85% 0.006 248.0)",
+          "oklch(95% 0.006 248.0)"
+        ]
+      },
+      "fg": {
+        "role": "neutral",
+        "displayName": "Off-White Text",
+        "canonical": "#ececec",
+        "oklch": "oklch(94.3% 0.000 89.9)",
+        "tonalRamp": [
+          "oklch(15% 0.000 89.9)",
+          "oklch(26% 0.000 89.9)",
+          "oklch(38% 0.000 89.9)",
+          "oklch(50% 0.000 89.9)",
+          "oklch(62% 0.000 89.9)",
+          "oklch(74% 0.000 89.9)",
+          "oklch(85% 0.000 89.9)",
+          "oklch(95% 0.000 89.9)"
+        ]
+      },
+      "fg-soft": {
+        "role": "neutral",
+        "displayName": "Soft Text",
+        "canonical": "#c9cdcf",
+        "oklch": "oklch(84.6% 0.005 228.8)",
+        "tonalRamp": [
+          "oklch(15% 0.005 228.8)",
+          "oklch(26% 0.005 228.8)",
+          "oklch(38% 0.005 228.8)",
+          "oklch(50% 0.005 228.8)",
+          "oklch(62% 0.005 228.8)",
+          "oklch(74% 0.005 228.8)",
+          "oklch(85% 0.005 228.8)",
+          "oklch(95% 0.005 228.8)"
+        ]
+      },
+      "fg-muted": {
+        "role": "neutral",
+        "displayName": "Muted Text",
+        "canonical": "#939b9f",
+        "oklch": "oklch(68.4% 0.011 229.0)",
+        "tonalRamp": [
+          "oklch(15% 0.011 229.0)",
+          "oklch(26% 0.011 229.0)",
+          "oklch(38% 0.011 229.0)",
+          "oklch(50% 0.011 229.0)",
+          "oklch(62% 0.011 229.0)",
+          "oklch(74% 0.011 229.0)",
+          "oklch(85% 0.011 229.0)",
+          "oklch(95% 0.011 229.0)"
+        ]
+      },
+      "fg-subtle": {
+        "role": "neutral",
+        "displayName": "Subtle Text",
+        "canonical": "#696e72",
+        "oklch": "oklch(53.5% 0.009 241.8)",
+        "tonalRamp": [
+          "oklch(15% 0.009 241.8)",
+          "oklch(26% 0.009 241.8)",
+          "oklch(38% 0.009 241.8)",
+          "oklch(50% 0.009 241.8)",
+          "oklch(62% 0.009 241.8)",
+          "oklch(74% 0.009 241.8)",
+          "oklch(85% 0.009 241.8)",
+          "oklch(95% 0.009 241.8)"
+        ]
+      },
+      "inverted": {
+        "role": "secondary",
+        "displayName": "Unlocked Off-White",
+        "canonical": "#ececec",
+        "oklch": "oklch(94.3% 0.000 89.9)",
+        "tonalRamp": [
+          "oklch(15% 0.000 89.9)",
+          "oklch(26% 0.000 89.9)",
+          "oklch(38% 0.000 89.9)",
+          "oklch(50% 0.000 89.9)",
+          "oklch(62% 0.000 89.9)",
+          "oklch(74% 0.000 89.9)",
+          "oklch(85% 0.000 89.9)",
+          "oklch(95% 0.000 89.9)"
+        ]
+      },
+      "inverted-fg": {
+        "role": "secondary",
+        "displayName": "Inverted Ink",
+        "canonical": "#161819",
+        "oklch": "oklch(20.7% 0.004 229.0)",
+        "tonalRamp": [
+          "oklch(15% 0.004 229.0)",
+          "oklch(26% 0.004 229.0)",
+          "oklch(38% 0.004 229.0)",
+          "oklch(50% 0.004 229.0)",
+          "oklch(62% 0.004 229.0)",
+          "oklch(74% 0.004 229.0)",
+          "oklch(85% 0.004 229.0)",
+          "oklch(95% 0.004 229.0)"
+        ]
+      },
+      "green": {
+        "role": "primary",
+        "displayName": "Signal Green",
+        "canonical": "#55b725",
+        "oklch": "oklch(69.3% 0.198 137.9)",
+        "tonalRamp": [
+          "oklch(15% 0.198 137.9)",
+          "oklch(26% 0.198 137.9)",
+          "oklch(38% 0.198 137.9)",
+          "oklch(50% 0.198 137.9)",
+          "oklch(62% 0.198 137.9)",
+          "oklch(74% 0.198 137.9)",
+          "oklch(85% 0.198 137.9)",
+          "oklch(95% 0.198 137.9)"
+        ]
+      },
+      "green-hover": {
+        "role": "primary",
+        "displayName": "Green Hover",
+        "canonical": "#63d42b",
+        "oklch": "oklch(77.4% 0.222 137.9)",
+        "tonalRamp": [
+          "oklch(15% 0.222 137.9)",
+          "oklch(26% 0.222 137.9)",
+          "oklch(38% 0.222 137.9)",
+          "oklch(50% 0.222 137.9)",
+          "oklch(62% 0.222 137.9)",
+          "oklch(74% 0.222 137.9)",
+          "oklch(85% 0.222 137.9)",
+          "oklch(95% 0.222 137.9)"
+        ]
+      },
+      "green-fg": {
+        "role": "primary",
+        "displayName": "Green Text",
+        "canonical": "#a1e580",
+        "oklch": "oklch(85.3% 0.149 136.1)",
+        "tonalRamp": [
+          "oklch(15% 0.149 136.1)",
+          "oklch(26% 0.149 136.1)",
+          "oklch(38% 0.149 136.1)",
+          "oklch(50% 0.149 136.1)",
+          "oklch(62% 0.149 136.1)",
+          "oklch(74% 0.149 136.1)",
+          "oklch(85% 0.149 136.1)",
+          "oklch(95% 0.149 136.1)"
+        ]
+      },
+      "green-muted": {
+        "role": "primary",
+        "displayName": "Green Muted",
+        "canonical": "#275511",
+        "oklch": "oklch(40.2% 0.109 137.6)",
+        "tonalRamp": [
+          "oklch(15% 0.109 137.6)",
+          "oklch(26% 0.109 137.6)",
+          "oklch(38% 0.109 137.6)",
+          "oklch(50% 0.109 137.6)",
+          "oklch(62% 0.109 137.6)",
+          "oklch(74% 0.109 137.6)",
+          "oklch(85% 0.109 137.6)",
+          "oklch(95% 0.109 137.6)"
+        ]
+      },
+      "green-subtle": {
+        "role": "primary",
+        "displayName": "Green Subtle",
+        "canonical": "#142a09",
+        "oklch": "oklch(25.8% 0.062 136.7)",
+        "tonalRamp": [
+          "oklch(15% 0.062 136.7)",
+          "oklch(26% 0.062 136.7)",
+          "oklch(38% 0.062 136.7)",
+          "oklch(50% 0.062 136.7)",
+          "oklch(62% 0.062 136.7)",
+          "oklch(74% 0.062 136.7)",
+          "oklch(85% 0.062 136.7)",
+          "oklch(95% 0.062 136.7)"
+        ]
+      },
+      "red": {
+        "role": "tertiary",
+        "displayName": "Verdict Red",
+        "canonical": "#c62121",
+        "oklch": "oklch(53.3% 0.199 27.3)",
+        "tonalRamp": [
+          "oklch(15% 0.199 27.3)",
+          "oklch(26% 0.199 27.3)",
+          "oklch(38% 0.199 27.3)",
+          "oklch(50% 0.199 27.3)",
+          "oklch(62% 0.199 27.3)",
+          "oklch(74% 0.199 27.3)",
+          "oklch(85% 0.199 27.3)",
+          "oklch(95% 0.199 27.3)"
+        ]
+      },
+      "red-fg": {
+        "role": "tertiary",
+        "displayName": "Red Text",
+        "canonical": "#e97c7c",
+        "oklch": "oklch(70.8% 0.135 21.0)",
+        "tonalRamp": [
+          "oklch(15% 0.135 21.0)",
+          "oklch(26% 0.135 21.0)",
+          "oklch(38% 0.135 21.0)",
+          "oklch(50% 0.135 21.0)",
+          "oklch(62% 0.135 21.0)",
+          "oklch(74% 0.135 21.0)",
+          "oklch(85% 0.135 21.0)",
+          "oklch(95% 0.135 21.0)"
+        ]
+      },
+      "yellow": {
+        "role": "tertiary",
+        "displayName": "Verdict Yellow",
+        "canonical": "#dac316",
+        "oklch": "oklch(81.2% 0.166 100.5)",
+        "tonalRamp": [
+          "oklch(15% 0.166 100.5)",
+          "oklch(26% 0.166 100.5)",
+          "oklch(38% 0.166 100.5)",
+          "oklch(50% 0.166 100.5)",
+          "oklch(62% 0.166 100.5)",
+          "oklch(74% 0.166 100.5)",
+          "oklch(85% 0.166 100.5)",
+          "oklch(95% 0.166 100.5)"
+        ]
+      },
+      "blue": {
+        "role": "tertiary",
+        "displayName": "Verdict Blue",
+        "canonical": "#5ea2d4",
+        "oklch": "oklch(68.7% 0.101 242.1)",
+        "tonalRamp": [
+          "oklch(15% 0.101 242.1)",
+          "oklch(26% 0.101 242.1)",
+          "oklch(38% 0.101 242.1)",
+          "oklch(50% 0.101 242.1)",
+          "oklch(62% 0.101 242.1)",
+          "oklch(74% 0.101 242.1)",
+          "oklch(85% 0.101 242.1)",
+          "oklch(95% 0.101 242.1)"
+        ]
+      },
+      "wave-off": {
+        "role": "neutral",
+        "displayName": "Wave Off",
+        "canonical": "#424548",
+        "oklch": "oklch(38.9% 0.006 248.0)",
+        "tonalRamp": [
+          "oklch(15% 0.006 248.0)",
+          "oklch(26% 0.006 248.0)",
+          "oklch(38% 0.006 248.0)",
+          "oklch(50% 0.006 248.0)",
+          "oklch(62% 0.006 248.0)",
+          "oklch(74% 0.006 248.0)",
+          "oklch(85% 0.006 248.0)",
+          "oklch(95% 0.006 248.0)"
+        ]
+      },
+      "wave-on": {
+        "role": "secondary",
+        "displayName": "Wave On",
+        "canonical": "#ececec",
+        "oklch": "oklch(94.3% 0.000 89.9)",
+        "tonalRamp": [
+          "oklch(15% 0.000 89.9)",
+          "oklch(26% 0.000 89.9)",
+          "oklch(38% 0.000 89.9)",
+          "oklch(50% 0.000 89.9)",
+          "oklch(62% 0.000 89.9)",
+          "oklch(74% 0.000 89.9)",
+          "oklch(85% 0.000 89.9)",
+          "oklch(95% 0.000 89.9)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The wordmark only; shrinks on the game screen and under 620px."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The results rank line."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Setup, loading, dialog and revealed-song titles; the final score figure."
+      },
+      "control": {
+        "displayName": "Control",
+        "purpose": "Button labels, judged song names, the seconds marker, the legend key chip."
+      },
+      "entry": {
+        "displayName": "Entry",
+        "purpose": "Text typed into the guess search."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running copy, ledes and the year input."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field legends, tab and segment options, suggestion titles."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Notes, status line, bar meta, artist and suggestion sub-lines."
+      }
+    },
+    "fonts": [
+      {
+        "family": "Clash Display",
+        "weights": [
+          500,
+          600
+        ],
+        "source": "https://api.fontshare.com/v2/css?f[]=clash-display@500,600"
+      },
+      {
+        "family": "DM Sans",
+        "weights": [
+          400,
+          500,
+          600,
+          700
+        ],
+        "source": "Google Fonts, opsz 9..40"
+      }
+    ],
+    "sizes": [
+      {
+        "name": "content",
+        "value": "704px"
+      },
+      {
+        "name": "row-h",
+        "value": "45px"
+      },
+      {
+        "name": "row-gap",
+        "value": "8px"
+      },
+      {
+        "name": "control-h",
+        "value": "45px"
+      },
+      {
+        "name": "icon-btn",
+        "value": "48px"
+      },
+      {
+        "name": "play",
+        "value": "64px"
+      }
+    ],
+    "shadows": [
+      {
+        "name": "tab-lift",
+        "value": "0 1px 1px rgba(0, 0, 0, 0.64)",
+        "purpose": "Selected tab or segment raised to the ground colour inside its rail."
+      },
+      {
+        "name": "floating-list",
+        "value": "0 16px 32px -12px rgba(0, 0, 0, 0.8)",
+        "purpose": "Suggestions panel."
+      },
+      {
+        "name": "toast",
+        "value": "0 12px 28px -10px rgba(0, 0, 0, 0.8)",
+        "purpose": "Off-white toast."
+      },
+      {
+        "name": "modal",
+        "value": "0 24px 64px -16px rgba(0, 0, 0, 0.85)",
+        "purpose": "Dialog sheets; backdrop rgba(10, 11, 12, 0.7)."
+      },
+      {
+        "name": "play-ring",
+        "value": "0 0 0 0 rgba(85, 183, 37, 0.45) -> 0 0 0 16px rgba(85, 183, 37, 0)",
+        "purpose": "Animated ring on the play key while audio plays (1.4s ease-out, infinite). No resting glow."
+      }
+    ],
+    "motion": [
+      {
+        "name": "d-fast",
+        "value": "150ms",
+        "purpose": "Press scale, suggestion hover, play glyph opacity."
+      },
+      {
+        "name": "d-moderate",
+        "value": "200ms",
+        "purpose": "Colour and border transitions; suggestions pop-up; button icon slide."
+      },
+      {
+        "name": "d-slow",
+        "value": "300ms",
+        "purpose": "Screen entrance, row fill, dialog open, tile pop, toast slide."
+      },
+      {
+        "name": "d-slower",
+        "value": "400ms",
+        "purpose": "Marker glide, wave lighting, wave entrance, load bar, shake and pop, answer card entrance."
+      },
+      {
+        "name": "ease-smooth",
+        "value": "cubic-bezier(0.32, 0.72, 0, 1)",
+        "purpose": "Entrances, glides and reveals."
+      },
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0, 0, 0.58, 1)",
+        "purpose": "Presses, fades, wave lighting, shake, play ring."
+      },
+      {
+        "name": "screen-in",
+        "value": "opacity 0 + translateY(6px) -> none, d-slow ease-smooth",
+        "purpose": "Every screen as it becomes active."
+      },
+      {
+        "name": "slot-fill",
+        "value": "opacity 0 + scale(0.985) -> none, d-slow ease-smooth",
+        "purpose": "A newly judged guess row."
+      },
+      {
+        "name": "shake",
+        "value": "translateX -4 / 3 / -1px, d-slower ease-out, 80ms delay",
+        "purpose": "Wrong and artist-only rows."
+      },
+      {
+        "name": "pop",
+        "value": "scale 1.015 at 40%, d-slower ease-smooth, 60ms delay",
+        "purpose": "A correct row."
+      },
+      {
+        "name": "tile-stagger",
+        "value": "40ms per tile",
+        "purpose": "Results tiles pop in sequence."
+      },
+      {
+        "name": "press",
+        "value": "scale(0.97) buttons; scale 0.94 icon buttons and play key; d-fast ease-out",
+        "purpose": "Pressed state."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "durations 0.01ms, one iteration, no delay",
+        "purpose": "prefers-reduced-motion: reduce collapses all motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact",
+        "value": "max-width: 620px",
+        "purpose": "--icon-btn 40px, --row-h 42px, --row-gap 6px; bar 46px; Salta column 92px; artist lines hidden in rows."
+      },
+      {
+        "name": "short",
+        "value": "max-height: 740px",
+        "purpose": "--row-h 40px, --row-gap 6px; tighter listen and play-row margins."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Go Button",
+      "kind": "button",
+      "refersTo": "button-go",
+      "description": "Start or replay a round. The only green button.",
+      "html": "<button class=\"ds-btn-go\">Gioca · 10 brani</button>",
+      "css": ".ds-btn-go{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--control-h, 45px);padding:0 20px;border:0;border-radius:var(--r-sm, 4px);font-family:var(--display);font-weight:500;font-size:1rem;letter-spacing:0.01em;cursor:pointer;transition:background-color var(--d-moderate, 200ms),color var(--d-moderate, 200ms),border-color var(--d-moderate, 200ms),transform var(--d-fast, 150ms) var(--ease-out);background:var(--green);color:#fff;} .ds-btn-go:hover{background:var(--green-hover);} .ds-btn-go:active{transform:scale(0.97);} .ds-btn-go:focus-visible{outline:2px solid var(--green-hover);outline-offset:2px;} .ds-btn-go svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--d-moderate) var(--ease-smooth);} .ds-btn-go:hover svg{transform:translateX(3px);}"
+    },
+    {
+      "name": "Light Button",
+      "kind": "button",
+      "refersTo": "button-light",
+      "description": "The neutral next move: Salta, Prossimo brano, Condividi, Continua.",
+      "html": "<button class=\"ds-btn-light\">Prossimo brano <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m13 6 6 6-6 6\"/></svg></button>",
+      "css": ".ds-btn-light{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--control-h, 45px);padding:0 20px;border:0;border-radius:var(--r-sm, 4px);font-family:var(--display);font-weight:500;font-size:1rem;letter-spacing:0.01em;cursor:pointer;transition:background-color var(--d-moderate, 200ms),color var(--d-moderate, 200ms),border-color var(--d-moderate, 200ms),transform var(--d-fast, 150ms) var(--ease-out);background:var(--inverted);color:var(--inverted-fg);} .ds-btn-light:hover{background:#fff;} .ds-btn-light:active{transform:scale(0.97);} .ds-btn-light:focus-visible{outline:2px solid var(--green-hover);outline-offset:2px;} .ds-btn-light svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--d-moderate) var(--ease-smooth);} .ds-btn-light:hover svg{transform:translateX(3px);}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action on results (Cambia selezione).",
+      "html": "<button class=\"ds-btn-ghost\">Cambia selezione</button>",
+      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--control-h, 45px);padding:0 20px;border:0;border-radius:var(--r-sm, 4px);font-family:var(--display);font-weight:500;font-size:1rem;letter-spacing:0.01em;cursor:pointer;transition:background-color var(--d-moderate, 200ms),color var(--d-moderate, 200ms),border-color var(--d-moderate, 200ms),transform var(--d-fast, 150ms) var(--ease-out);background:transparent;border:1px solid var(--border-emphasized);color:var(--fg);} .ds-btn-ghost:hover{background:var(--bg-muted);} .ds-btn-ghost:active{transform:scale(0.97);} .ds-btn-ghost:focus-visible{outline:2px solid var(--green-hover);outline-offset:2px;} .ds-btn-ghost svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform var(--d-moderate) var(--ease-smooth);} .ds-btn-ghost:hover svg{transform:translateX(3px);}"
+    },
+    {
+      "name": "Icon Button",
+      "kind": "button",
+      "refersTo": "icon-button",
+      "description": "48px header circle for help and exit.",
+      "html": "<button class=\"ds-icon-btn\" aria-label=\"Come si gioca\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8.6 8.6a3.5 3.5 0 0 1 6.8 1.2c0 2.3-3.4 2.9-3.4 5.1\"/><path d=\"M12 19.25h.01\" stroke-width=\"3\"/></svg></button>",
+      "css": ".ds-icon-btn{width:var(--icon-btn, 48px);height:var(--icon-btn, 48px);display:grid;place-items:center;background:none;border-radius:var(--r-full);border:1px solid var(--border-emphasized);color:var(--fg-soft);cursor:pointer;transition:background-color var(--d-moderate),border-color var(--d-moderate),color var(--d-moderate),scale var(--d-fast) var(--ease-out);} .ds-icon-btn:hover{background:var(--bg-muted);color:var(--fg);} .ds-icon-btn:active{scale:0.94;} .ds-icon-btn:focus-visible{outline:2px solid var(--green-hover);outline-offset:2px;} .ds-icon-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}"
+    },
+    {
+      "name": "Tab Rail",
+      "kind": "chip",
+      "refersTo": "tab-rail",
+      "description": "Decade/genre multi-select and round-length segment; the selected tab lifts to the ground colour.",
+      "html": "<div class=\"ds-rail\"><button class=\"ds-tab\">'70</button><button class=\"ds-tab\" aria-pressed=\"true\">'80</button><button class=\"ds-tab\">'90</button><button class=\"ds-tab\">2000</button></div>",
+      "css": ".ds-rail{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;border-radius:var(--r-lg);background:var(--bg-panel);font-family:var(--ui);} .ds-tab{min-height:37px;padding:0 6px;border:0;border-radius:var(--r-sm);background:none;color:var(--fg-muted);font:inherit;font-weight:500;font-size:0.85rem;cursor:pointer;transition:background-color var(--d-moderate),color var(--d-moderate),box-shadow var(--d-moderate);} .ds-tab:hover{color:var(--fg);} .ds-tab[aria-pressed=\"true\"]{background:var(--bg);color:var(--fg-soft);box-shadow:0 1px 1px rgba(0,0,0,0.64);} .ds-tab:focus-visible{outline:2px solid var(--green-hover);outline-offset:2px;}"
+    },
+    {
+      "name": "Search Input",
+      "kind": "input",
+      "refersTo": "guess-input",
+      "description": "Guess search: bg-muted field, Clash entry text, border appears on hover and focus.",
+      "html": "<div class=\"ds-combo\"><svg class=\"ds-search-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"10.75\" cy=\"10.75\" r=\"6.75\"/><path d=\"m20 20-4.2-4.2\"/></svg><input class=\"ds-guess-input\" placeholder=\"Cerca un brano\" /></div>",
+      "css": ".ds-combo{position:relative;} .ds-search-icon{position:absolute;left:13px;top:50%;width:20px;height:20px;transform:translateY(-50%);fill:none;stroke:var(--fg-muted);stroke-width:2.4;stroke-linecap:round;pointer-events:none;transition:stroke var(--d-moderate);} .ds-combo:focus-within .ds-search-icon{stroke:var(--fg);} .ds-guess-input{width:100%;height:var(--control-h, 45px);padding:0 14px 0 44px;border-radius:var(--r-sm);border:1px solid transparent;background:var(--bg-muted);color:var(--fg);font-family:var(--display);font-weight:500;font-size:1.125rem;letter-spacing:0.05em;caret-color:var(--green-hover);transition:border-color var(--d-moderate);} .ds-guess-input::placeholder{color:var(--fg-subtle);} .ds-guess-input:hover{border-color:var(--border);} .ds-guess-input:focus{outline:none;border-color:var(--border-emphasized);}"
+    },
+    {
+      "name": "Guess Rows",
+      "kind": "custom",
+      "refersTo": "guess-row",
+      "description": "Six 45px attempt rows: empty hairline, next emphasized, judged filled, correct tinted green.",
+      "html": "<ol class=\"ds-slots\"><li class=\"ds-slot\" data-verdict=\"wrong\"><span class=\"ds-dot\"></span><span class=\"ds-text\"><b>Wonderwall</b><span>Oasis</span></span></li><li class=\"ds-slot\" data-verdict=\"artist\"><span class=\"ds-dot\"></span><span class=\"ds-text\"><b>Champagne Supernova</b><span>Oasis</span></span><span class=\"ds-tag\">Artista giusto</span></li><li class=\"ds-slot\" data-verdict=\"right\"><span class=\"ds-dot\"></span><span class=\"ds-text\"><b>Don't Look Back in Anger</b><span>Oasis</span></span></li><li class=\"ds-slot is-next\"></li><li class=\"ds-slot\"></li></ol>",
+      "css": ".ds-slots{list-style:none;display:grid;gap:var(--row-gap, 8px);padding:0;margin:0;font-family:var(--ui);color:var(--fg);} .ds-slot{height:var(--row-h, 45px);border-radius:var(--r-sm);border:1px solid var(--border);display:flex;align-items:center;gap:12px;padding:0 14px;transition:border-color var(--d-moderate),background-color var(--d-moderate);} .ds-slot.is-next{border-color:var(--border-emphasized);} .ds-slot[data-verdict]{border-color:transparent;background:var(--bg-emphasized);} .ds-slot[data-verdict=\"right\"]{background:var(--green-subtle);border-color:var(--green-muted);--v:var(--green);} .ds-slot[data-verdict=\"wrong\"]{--v:var(--red);} .ds-slot[data-verdict=\"artist\"]{--v:var(--yellow);} .ds-slot[data-verdict=\"title\"]{--v:var(--blue);} .ds-dot{width:16px;height:16px;border-radius:var(--r-xs);background:var(--v);flex:0 0 auto;} .ds-text{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px;} .ds-text b{font-family:var(--display);font-weight:500;font-size:1.0625rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;} .ds-text span{font-size:0.875rem;color:var(--fg-muted);white-space:nowrap;} .ds-tag{font-size:0.75rem;font-weight:600;color:var(--v);white-space:nowrap;}"
+    },
+    {
+      "name": "Listening Bar",
+      "kind": "custom",
+      "refersTo": "listening-bar",
+      "description": "Real waveform on a square-root time scale; locked bars dim, unlocked off-white, heard bars green-hover, segment cuts in the ground colour.",
+      "html": "<div class=\"ds-listen\"><div class=\"ds-marker\"><span>0,5 secondi</span><svg viewBox=\"0 0 20 12\" aria-hidden=\"true\"><path d=\"M2 1h16L10 11z\"/></svg></div><div class=\"ds-bar\"><svg class=\"ds-wave\" viewBox=\"0 0 60 40\" preserveAspectRatio=\"none\" aria-hidden=\"true\"><rect class=\"played\" x=\"0\" y=\"16\" width=\"2\" height=\"8\" rx=\"1\"/><rect class=\"played\" x=\"3\" y=\"11\" width=\"2\" height=\"18\" rx=\"1\"/><rect class=\"played\" x=\"6\" y=\"6\" width=\"2\" height=\"28\" rx=\"1\"/><rect class=\"played\" x=\"9\" y=\"12\" width=\"2\" height=\"16\" rx=\"1\"/><rect class=\"lit\" x=\"12\" y=\"4\" width=\"2\" height=\"32\" rx=\"1\"/><rect class=\"lit\" x=\"15\" y=\"9\" width=\"2\" height=\"22\" rx=\"1\"/><rect class=\"lit\" x=\"18\" y=\"14\" width=\"2\" height=\"12\" rx=\"1\"/><rect class=\"lit\" x=\"21\" y=\"7\" width=\"2\" height=\"26\" rx=\"1\"/><rect class=\"lit\" x=\"24\" y=\"2\" width=\"2\" height=\"36\" rx=\"1\"/><rect class=\"lit\" x=\"27\" y=\"10\" width=\"2\" height=\"20\" rx=\"1\"/><rect class=\"lit\" x=\"30\" y=\"13\" width=\"2\" height=\"14\" rx=\"1\"/><rect class=\"lit\" x=\"33\" y=\"5\" width=\"2\" height=\"30\" rx=\"1\"/><rect class=\"\" x=\"36\" y=\"8\" width=\"2\" height=\"24\" rx=\"1\"/><rect class=\"\" x=\"39\" y=\"15\" width=\"2\" height=\"10\" rx=\"1\"/><rect class=\"\" x=\"42\" y=\"3\" width=\"2\" height=\"34\" rx=\"1\"/><rect class=\"\" x=\"45\" y=\"11\" width=\"2\" height=\"18\" rx=\"1\"/><rect class=\"\" x=\"48\" y=\"6\" width=\"2\" height=\"28\" rx=\"1\"/><rect class=\"\" x=\"51\" y=\"14\" width=\"2\" height=\"12\" rx=\"1\"/><rect class=\"\" x=\"54\" y=\"9\" width=\"2\" height=\"22\" rx=\"1\"/><rect class=\"\" x=\"57\" y=\"12\" width=\"2\" height=\"16\" rx=\"1\"/></svg><span class=\"ds-cut\" style=\"left:20%\"></span><span class=\"ds-cut\" style=\"left:45%\"></span></div></div>",
+      "css": ".ds-listen{font-family:var(--ui);color:var(--fg);} .ds-marker{display:inline-flex;flex-direction:column;align-items:flex-start;gap:4px;margin:0 0 4px 30%;transition:margin var(--d-slower) var(--ease-smooth);} .ds-marker span{font-family:var(--display);font-weight:500;font-size:1.125rem;line-height:1;} .ds-marker svg{width:20px;height:12px;fill:var(--fg);} .ds-bar{position:relative;height:52px;border-radius:var(--r-sm);overflow:hidden;background:var(--bg-muted);} .ds-wave{position:absolute;inset:6px 2px;width:calc(100% - 4px);height:calc(100% - 12px);} .ds-wave rect{fill:var(--wave-off);transition:fill var(--d-slower) var(--ease-out);} .ds-wave rect.lit{fill:var(--wave-on);} .ds-wave rect.played{fill:var(--green-hover);transition:none;} .ds-cut{position:absolute;top:0;bottom:0;width:4px;margin-left:-2px;background:var(--bg);}"
+    },
+    {
+      "name": "Play Key",
+      "kind": "button",
+      "refersTo": "play-key",
+      "description": "64px green circle with an optically centred filled play glyph; a green ring pulses while playing.",
+      "html": "<button class=\"ds-play\" aria-label=\"Ascolta\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8 5.14v13.72a1.14 1.14 0 0 0 1.73.98l11.06-6.86a1.14 1.14 0 0 0 0-1.96L9.73 4.16A1.14 1.14 0 0 0 8 5.14z\"/></svg></button>",
+      "css": ".ds-play{position:relative;width:var(--play, 64px);height:var(--play, 64px);border:0;border-radius:var(--r-full);display:grid;place-items:center;background:var(--green);color:#fff;cursor:pointer;transition:background-color var(--d-moderate),transform var(--d-fast) var(--ease-out);} .ds-play:hover{background:var(--green-hover);} .ds-play:active{transform:scale(0.94);} .ds-play:focus-visible{outline:2px solid var(--green-hover);outline-offset:2px;} .ds-play svg{width:24px;height:24px;fill:currentColor;transform:translateX(1.5px);} .ds-play:disabled{background:var(--bg-emphasized);color:var(--fg-subtle);cursor:not-allowed;}"
+    },
+    {
+      "name": "Answer Card",
+      "kind": "card",
+      "refersTo": "answer-card",
+      "description": "Reveal card: panel with hairline, 72px cover, Clash title, green-fg earned points.",
+      "html": "<div class=\"ds-answer\"><div class=\"ds-art\"></div><div class=\"ds-answer-text\"><h2>Don't Look Back in Anger</h2><p class=\"ds-artist\">Oasis · 1996</p><p class=\"ds-verdict\"><b>600</b> punti al terzo tentativo</p></div></div>",
+      "css": ".ds-answer{display:flex;gap:14px;align-items:center;padding:10px;border-radius:var(--r-lg);background:var(--bg-panel);border:1px solid var(--border);font-family:var(--ui);color:var(--fg);} .ds-art{width:72px;height:72px;border-radius:var(--r-md);background:var(--bg-muted);flex:0 0 auto;} .ds-answer-text{min-width:0;} .ds-answer h2{margin:0;font-family:var(--display);font-weight:600;font-size:1.375rem;line-height:1.15;} .ds-artist{margin:0;color:var(--fg-muted);font-size:0.9375rem;} .ds-verdict{margin:2px 0 0;color:var(--fg-muted);font-size:0.875rem;} .ds-verdict b{color:var(--green-fg);font-weight:600;font-variant-numeric:tabular-nums;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Dark Listening Room",
+    "overview": "The game lives in one narrow centered column (704px max) on a near-black ground (bg). Surfaces are a short run of flat, faintly cool dark greys in the Chakra dark-palette manner: panel, muted, emphasized. Each step is a few points lighter than the last. Light is reserved. Off-white marks the sound you have unlocked and the neutral next move. Green marks what you can play and what you got right. Red, yellow and blue appear only when a guess is judged. There is no texture, gradient, illustration or ornament. On the game screen the only image is the waveform drawn from the real preview audio, and its bars light up as you earn them.\n\nDensity is compact and even. Guess rows, inputs and buttons all share one 45px height, which keeps the whole game screen above the fold. Header icon buttons are 48px circles and the play key is a 64px green circle. Corners are tight (4px on almost everything), and panels carry a 1px hairline. Type pairs Clash Display (500/600) for the wordmark, titles, button labels and song names with DM Sans for copy, labels, options and lists. Copy is short informal Italian, and controls name their action (\"Salta\", \"Gioca · 10 brani\", \"Prossimo brano\").\n\nMotion runs on two curves. A long-tailed `ease-smooth` handles entrances, glides and reveals, and a plain `ease-out` handles presses, fades and wave lighting. Durations come from a fixed 150 / 200 / 300 / 400ms ladder. Reduced-motion preferences collapse all of it.",
+    "keyCharacteristics": [
+      "Near-black ground with tight grey tonal steps, plus 1px hairlines on panels and empty rows.",
+      "Light is a reward: off-white means unlocked audio or the neutral action, and green means play or correct.",
+      "A four-colour verdict code (red, yellow, blue, green) used only for judged guesses and their summaries.",
+      "Clash Display for identity, actions and song names; DM Sans for everything you read around them.",
+      "One 45px control height, 4px corners, circles only for icon buttons and the play key."
+    ],
+    "rules": [
+      {
+        "name": "The Earned Light Rule",
+        "body": "Off-white and green are what the player has earned or can act on now. Locked audio stays wave-off and empty rows stay outlined. Never light something the player has not unlocked.",
+        "section": "colors"
+      },
+      {
+        "name": "The Verdict-Only Rule",
+        "body": "Red, yellow and blue mean judgement and nothing else: guess rows, result tiles, recap stripes and the help legend, plus red for the one destructive action, the invalid field and error text. They are never decoration, category colours or section accents.",
+        "section": "colors"
+      },
+      {
+        "name": "The Inverted Key Rule",
+        "body": "The neutral next move is an off-white (inverted) fill with ground-coloured (inverted-fg) text. It is never green; green is for starting and replaying a round.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "Clash Display (500 or 600, never lighter) is used for the wordmark, titles, button labels, song names as entered, guessed and revealed, the seconds marker, and score figures. DM Sans is used for everything you read around them: copy, legends, tab options, suggestion lists, notes and meta.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Score Rule",
+        "body": "Every number that changes during play (song count, score, worth, earned points, round-length options, final score, recap points) uses `font-variant-numeric: tabular-nums` and is emphasized at 600 in fg (green-fg for earned points) inside a fg-muted sentence.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline Panel Rule",
+        "body": "Content containers (answer card, recap rows, suggestions, dialogs) sit on bg-panel with a 1px border hairline. Empty guess rows are hairline only. Once a row is judged, its line goes away and it fills bg-emphasized; a correct row becomes green-subtle with a green-muted line. Fields start with a transparent border that appears on hover (border) and on focus (border-emphasized).",
+        "section": "elevation"
+      },
+      {
+        "name": "The Float-Only Shadow Rule",
+        "body": "A shadow means the element floats above the column or is the selected tab. Rows, cards and buttons resting in the column never cast one.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep every surface on the grey ladder (bg, bg-panel, bg-muted, bg-emphasized), and give content containers a 1px border hairline.",
+      "Do keep rows, inputs and buttons on the shared 45px height, and use the --row-h, --control-h, --icon-btn and --play tokens rather than literal sizes.",
+      "Do reserve green for play, start and replay actions, heard audio, and correct results.",
+      "Do use the off-white light key for the neutral next move and off-white for unlocked waveform bars.",
+      "Do mark verdicts with rounded squares, stripes or tiles in the four-colour code, always paired with a text label somewhere on the screen.",
+      "Do set changing numbers in tabular figures at 600, bright inside a fg-muted sentence.",
+      "Do time motion from the 150 / 200 / 300 / 400ms ladder with ease-smooth for entrances and glides and ease-out for presses and fades."
+    ],
+    "donts": [
+      "Don't use red, yellow or blue for anything other than verdicts (plus red for the single destructive confirm, the invalid field and error text).",
+      "Don't add gradients, textures, illustrations, decorative icons or extra imagery. The waveform and album art are the only pictures.",
+      "Don't set copy, legends, tab options or suggestion lists in Clash Display, or use it below weight 500.",
+      "Don't give resting rows, cards or buttons a shadow; shadows are for floating layers and the selected tab.",
+      "Don't use fg-subtle for text that must be read to operate the game. It is for placeholders, overridden options and disabled glyphs.",
+      "Don't put body-size white text on green beyond the existing Go label. White on green measures about 2.6:1."
+    ]
+  }
+}
