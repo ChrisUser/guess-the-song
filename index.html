@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#161819" />
   <title>Guess the Song</title>
+  <meta name="description" content="Indovina il brano da uno spezzone di 0,1 secondi." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
@@ -24,9 +25,9 @@
 -->
   <div class="app">
     <header class="top">
-      <button id="exitBtn" type="button" class="icon-btn top-left" aria-label="Esci dal round"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
-      <a class="logo" href="#" id="logoLink" aria-label="Guess the Song, torna alla selezione">Guess the Song</a>
-      <button id="helpBtn" type="button" class="icon-btn top-right" aria-label="Come si gioca">
+      <button id="exitBtn" type="button" class="icon-btn top-left" aria-label="Esci dal round" data-i18n-attr="aria-label:top.exit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      <a class="logo" href="#" id="logoLink" aria-label="Guess the Song, torna alla selezione" data-i18n-attr="aria-label:top.home">Guess the Song</a>
+      <button id="helpBtn" type="button" class="icon-btn top-right" aria-label="Come si gioca" data-i18n-attr="aria-label:top.help">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 8.6a3.5 3.5 0 0 1 6.8 1.2c0 2.3-3.4 2.9-3.4 5.1"/><path d="M12 19.25h.01" stroke-width="3"/></svg>
       </button>
     </header>
@@ -34,22 +35,22 @@
     <main>
       <!-- ===================== SETUP ===================== -->
       <section id="screen-setup" class="screen setup" aria-labelledby="setupTitle">
-        <h1 id="setupTitle" class="setup-title">Da dove peschiamo?</h1>
-        <p class="lede">Decennio e genere si combinano: <b>Anni '80 + Rock</b> vuol dire solo rock degli anni '80. Lascia tutto vuoto per pescare dall'intero catalogo.</p>
+        <h1 id="setupTitle" class="setup-title" data-i18n="setup.title">Da dove peschiamo?</h1>
+        <p class="lede" data-i18n-html="setup.lede">Decennio e genere si combinano: <b>Anni '80 + Rock</b> vuol dire solo rock degli anni '80. Lascia tutto vuoto per pescare dall'intero catalogo.</p>
 
         <fieldset class="field">
-          <legend class="field-title">Decenni</legend>
+          <legend class="field-title" data-i18n="setup.eras">Decenni</legend>
           <div id="eras" class="chips"></div>
         </fieldset>
 
         <fieldset class="field">
-          <legend class="field-title">Generi</legend>
+          <legend class="field-title" data-i18n="setup.genres">Generi</legend>
           <div id="genres" class="chips"></div>
           <div id="genreModeRow" class="mode-row" hidden>
-            <span id="genreModeTitle" class="mode-label">Combina i generi</span>
+            <span id="genreModeTitle" class="mode-label" data-i18n="setup.genreMode">Combina i generi</span>
             <div id="genreMode" class="segmented segmented-sm" role="radiogroup" aria-labelledby="genreModeTitle" aria-describedby="genreModeNote">
-              <button type="button" class="seg-opt" role="radio" data-mode="any">Almeno uno</button>
-              <button type="button" class="seg-opt" role="radio" data-mode="all">Tutti insieme</button>
+              <button type="button" class="seg-opt" role="radio" data-mode="any" data-i18n="setup.genreAny">Almeno uno</button>
+              <button type="button" class="seg-opt" role="radio" data-mode="all" data-i18n="setup.genreAll">Tutti insieme</button>
             </div>
           </div>
           <p id="genreModeNote" class="note" hidden></p>
@@ -57,29 +58,29 @@
 
         <div class="field">
           <div class="field-head">
-            <label class="field-title" for="exInput">Artisti da evitare</label>
-            <button id="exClear" type="button" class="link-btn field-action" hidden>Svuota</button>
+            <label class="field-title" for="exInput" data-i18n="setup.exTitle">Artisti da evitare</label>
+            <button id="exClear" type="button" class="link-btn field-action" hidden data-i18n="setup.exClear">Svuota</button>
           </div>
           <div class="ex-combo">
             <div id="exBox" class="token-box">
-              <ul id="exTokens" class="tokens" aria-label="Artisti esclusi"></ul>
+              <ul id="exTokens" class="tokens" aria-label="Artisti esclusi" data-i18n-attr="aria-label:setup.exTokens"></ul>
               <input id="exInput" class="token-input" type="text" autocomplete="off" spellcheck="false"
-                placeholder="Cerca un artista da escludere" role="combobox" aria-autocomplete="list"
+                placeholder="Cerca un artista da escludere" data-i18n-attr="placeholder:setup.exPlaceholder" role="combobox" aria-autocomplete="list"
                 aria-expanded="false" aria-controls="exSuggest" aria-describedby="exNote" />
             </div>
-            <ul id="exSuggest" class="suggestions ex-suggest" role="listbox" aria-label="Artisti del catalogo" hidden></ul>
+            <ul id="exSuggest" class="suggestions ex-suggest" role="listbox" aria-label="Artisti del catalogo" data-i18n-attr="aria-label:setup.exSuggest" hidden></ul>
           </div>
-          <p id="exNote" class="note">Non usciranno i loro brani, né quelli in cui compaiono come ospiti.</p>
+          <p id="exNote" class="note" data-i18n="setup.exNote">Non usciranno i loro brani, né quelli in cui compaiono come ospiti.</p>
         </div>
 
         <div class="field-row">
           <div class="field">
-            <label class="field-title" for="yearInput">Anno esatto</label>
-            <input id="yearInput" class="text-input year-input" type="number" inputmode="numeric" placeholder="es. 1992" aria-describedby="yearNote" />
+            <label class="field-title" for="yearInput" data-i18n="setup.year">Anno esatto</label>
+            <input id="yearInput" class="text-input year-input" type="number" inputmode="numeric" placeholder="es. 1992" data-i18n-attr="placeholder:setup.yearPlaceholder" aria-describedby="yearNote" />
             <p id="yearNote" class="note"></p>
           </div>
           <div class="field">
-            <span class="field-title" id="sizeTitle">Brani nel round</span>
+            <span class="field-title" id="sizeTitle" data-i18n="setup.size">Brani nel round</span>
             <div id="sizeSeg" class="segmented" role="radiogroup" aria-labelledby="sizeTitle"></div>
           </div>
         </div>
@@ -87,24 +88,24 @@
         <div class="start">
           <p id="poolNote" class="note" aria-live="polite"></p>
           <p id="setupError" class="error" role="alert" hidden></p>
-          <button id="startBtn" type="button" class="btn btn-go btn-wide"><span>Gioca · <span id="startCount">10</span> brani</span></button>
-          <button id="clearBtn" type="button" class="link-btn">Azzera i filtri</button>
+          <button id="startBtn" type="button" class="btn btn-go btn-wide"><span><span data-i18n="setup.play">Gioca</span> · <span id="startCount">10</span> <span data-i18n="setup.songs">brani</span></span></button>
+          <button id="clearBtn" type="button" class="link-btn" data-i18n="setup.clear">Azzera i filtri</button>
         </div>
       </section>
 
       <!-- ===================== LOADING ===================== -->
       <section id="screen-loading" class="screen loading" hidden aria-live="polite">
-        <p class="loading-title">Preparo il round…</p>
+        <p class="loading-title" data-i18n="load.title">Preparo il round…</p>
         <p id="loadingMsg" class="note"></p>
         <div class="load-track" aria-hidden="true"><div id="loadBar" class="load-bar"></div></div>
       </section>
 
       <!-- ===================== GAME ===================== -->
-      <section id="screen-game" class="screen" hidden aria-label="Partita">
+      <section id="screen-game" class="screen" hidden aria-label="Partita" data-i18n-attr="aria-label:game.label">
         <div id="game" class="game" data-status="playing">
-          <p class="game-status"><span>Brano <b id="songNo">1</b>/<b id="songTotal">10</b></span><span class="dot" aria-hidden="true"></span><span><b id="scoreNum">0</b> punti</span><span class="dot" aria-hidden="true"></span><span id="tierTag" class="tier-tag"></span></p>
+          <p class="game-status"><span><span data-i18n="game.songWord">Brano</span> <b id="songNo">1</b>/<b id="songTotal">10</b></span><span class="dot" aria-hidden="true"></span><span><b id="scoreNum">0</b> <span data-i18n="game.pointsWord">punti</span></span><span class="dot" aria-hidden="true"></span><span id="tierTag" class="tier-tag"></span></p>
 
-          <ol id="slots" class="slots" aria-label="Tentativi"></ol>
+          <ol id="slots" class="slots" aria-label="Tentativi" data-i18n-attr="aria-label:game.slots"></ol>
 
           <div class="listen">
             <div class="marker-row">
@@ -116,15 +117,15 @@
             <div id="bar" class="bar" data-state="loading">
               <svg id="wave" class="wave" preserveAspectRatio="none" aria-hidden="true"></svg>
               <div id="cuts" class="cuts" aria-hidden="true"></div>
-              <p id="barLoading" class="bar-loading">Carico l'anteprima…</p>
+              <p id="barLoading" class="bar-loading" data-i18n="game.loading">Carico l'anteprima…</p>
             </div>
             <div class="full-track" aria-hidden="true"><div id="fullBar" class="full-bar"></div></div>
-            <p class="bar-meta"><span id="worthLabel">Vale</span> <b id="worthNum">1000</b> <span>punti</span></p>
+            <p class="bar-meta"><span id="worthLabel">Vale</span> <b id="worthNum">1000</b> <span data-i18n="game.pointsWord">punti</span></p>
           </div>
 
           <div class="play-row">
-            <p id="playHint" class="play-hint" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg><span>Tocca per ascoltare <b>0,1 secondi</b></span></p>
-            <button id="playBtn" type="button" class="play" aria-label="Ascolta">
+            <p id="playHint" class="play-hint" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg><span data-i18n-html="game.hintStatic">Tocca per ascoltare <b>0,1 secondi</b></span></p>
+            <button id="playBtn" type="button" class="play" aria-label="Ascolta" data-i18n-attr="aria-label:game.listen">
               <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.2v11.6c0 .97 1.06 1.57 1.89 1.07l9.6-5.8a1.25 1.25 0 0 0 0-2.14l-9.6-5.8C7.56 4.63 6.5 5.23 6.5 6.2z"/></svg>
               <svg class="i-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>
             </button>
@@ -133,18 +134,18 @@
           <div id="guessRow" class="guess-row">
             <div class="combo">
               <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.75" cy="10.75" r="6.75"/><path d="m20 20-4.2-4.2"/></svg>
-              <label for="guessInput" class="sr-only">Cerca un brano: titolo o artista</label>
+              <label for="guessInput" class="sr-only" data-i18n="game.searchLabel">Cerca un brano: titolo o artista</label>
               <input id="guessInput" class="guess-input" type="text" autocomplete="off" spellcheck="false"
-                placeholder="Cerca un brano" role="combobox" aria-autocomplete="list"
+                placeholder="Cerca un brano" data-i18n-attr="placeholder:game.searchPlaceholder" role="combobox" aria-autocomplete="list"
                 aria-expanded="false" aria-controls="suggestions" />
               <div id="pick" class="pick" hidden>
                 <svg class="pick-note" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
                 <span id="pickText" class="pick-text"></span>
-                <button id="pickClear" type="button" class="pick-clear" aria-label="Annulla la scelta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+                <button id="pickClear" type="button" class="pick-clear" aria-label="Annulla la scelta" data-i18n-attr="aria-label:game.pickClear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
               </div>
-              <ul id="suggestions" class="suggestions" role="listbox" aria-label="Brani suggeriti" hidden></ul>
+              <ul id="suggestions" class="suggestions" role="listbox" aria-label="Brani suggeriti" data-i18n-attr="aria-label:game.suggestions" hidden></ul>
             </div>
-            <button id="actionBtn" type="button" class="btn btn-light action-btn">Salta</button>
+            <button id="actionBtn" type="button" class="btn btn-light action-btn" data-i18n="game.skip">Salta</button>
           </div>
 
           <div id="reveal" class="reveal" hidden>
@@ -156,7 +157,7 @@
                 <p class="answer-verdict"><b id="revealPoints">0</b> <span id="revealVerdict"></span></p>
               </div>
             </div>
-            <button id="nextBtn" type="button" class="btn btn-light btn-wide"><span id="nextLabel">Prossimo brano</span>
+            <button id="nextBtn" type="button" class="btn btn-light btn-wide"><span id="nextLabel" data-i18n="game.next">Prossimo brano</span>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
             </button>
           </div>
@@ -171,51 +172,51 @@
             <p class="final-score"><b id="finalScore">0</b> <span id="finalMax"></span></p>
           </header>
           <div class="summary-body">
-            <h3 class="summary-title">Tentativi per brano</h3>
-            <ol id="dist" class="dist" aria-label="Distribuzione dei tentativi"></ol>
-            <p class="final-line">Indovinati <b id="statWon">0</b> · il più rapido: <b id="statFast">—</b> · <span id="statBest">—</span></p>
+            <h3 class="summary-title" data-i18n="res.attempts">Tentativi per brano</h3>
+            <ol id="dist" class="dist" aria-label="Distribuzione dei tentativi" data-i18n-attr="aria-label:res.dist"></ol>
+            <p class="final-line"><span data-i18n="res.guessed">Indovinati</span> <b id="statWon">0</b> · <span data-i18n="res.fastest">il più rapido:</span> <b id="statFast">—</b> · <span id="statBest">—</span></p>
             <div class="result-actions">
-              <button id="shareBtn" type="button" class="btn btn-ghost">Condividi</button>
-              <button id="againBtn" type="button" class="btn btn-go">Nuovo round</button>
+              <button id="shareBtn" type="button" class="btn btn-ghost" data-i18n="res.share">Condividi</button>
+              <button id="againBtn" type="button" class="btn btn-go" data-i18n="res.again">Nuovo round</button>
             </div>
-            <button id="newBtn" type="button" class="link-btn">Cambia selezione</button>
+            <button id="newBtn" type="button" class="link-btn" data-i18n="res.change">Cambia selezione</button>
           </div>
         </div>
-        <h3 class="recap-title">I brani del round</h3>
-        <ol id="recap" class="recap" aria-label="Brani del round"></ol>
+        <h3 class="recap-title" data-i18n="res.recap">I brani del round</h3>
+        <ol id="recap" class="recap" aria-label="Brani del round" data-i18n-attr="aria-label:res.recap"></ol>
       </section>
     </main>
   </div>
 
   <dialog id="helpDialog" class="dialog help" aria-labelledby="helpTitle">
     <form method="dialog">
-      <button class="icon-btn icon-btn-square dialog-close" value="close" aria-label="Chiudi">
+      <button class="icon-btn icon-btn-square dialog-close" value="close" aria-label="Chiudi" data-i18n-attr="aria-label:dlg.close">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
       </button>
-      <h2 id="helpTitle">Come si gioca</h2>
-      <p class="help-lede">Ascolta uno spezzone e cerca il brano. Ogni errore o salto sblocca uno spezzone più lungo, ma il brano vale meno.</p>
+      <h2 id="helpTitle" data-i18n="help.title">Come si gioca</h2>
+      <p class="help-lede" data-i18n="help.lede">Ascolta uno spezzone e cerca il brano. Ogni errore o salto sblocca uno spezzone più lungo, ma il brano vale meno.</p>
       <div class="help-card">
         <div class="help-bar" aria-hidden="true"><span class="hb hb-play"></span><span class="hb hb-lit"></span><span class="hb"></span><span class="hb"></span><span class="hb hb-wide"></span></div>
-        <div class="help-item"><span class="mini-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 6.2v11.6c0 .97 1.06 1.57 1.89 1.07l9.6-5.8a1.25 1.25 0 0 0 0-2.14l-9.6-5.8C7.56 4.63 6.5 5.23 6.5 6.2z"/></svg></span>Ascolta lo spezzone sbloccato</div>
-        <div class="help-item"><span class="mini-key" aria-hidden="true">Salta</span>Passa allo spezzone successivo</div>
+        <div class="help-item"><span class="mini-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 6.2v11.6c0 .97 1.06 1.57 1.89 1.07l9.6-5.8a1.25 1.25 0 0 0 0-2.14l-9.6-5.8C7.56 4.63 6.5 5.23 6.5 6.2z"/></svg></span><span data-i18n="help.play">Ascolta lo spezzone sbloccato</span></div>
+        <div class="help-item"><span class="mini-key" aria-hidden="true" data-i18n="help.skipKey">Salta</span><span data-i18n="help.skip">Passa allo spezzone successivo</span></div>
         <hr />
-        <div class="help-item"><span class="sq sq-wrong" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17 7 7 17"/><path d="m7 7 10 10"/></svg></span>Artista e brano sbagliati</div>
-        <div class="help-item"><span class="sq sq-artist" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 9.5c2.3-2 4.7 2 7 0s4.7-2 7 0"/><path d="M5 15.5c2.3-2 4.7 2 7 0s4.7-2 7 0"/></svg></span>Artista giusto, brano sbagliato</div>
-        <div class="help-item"><span class="sq sq-title" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/><circle cx="12" cy="12" r="8"/></svg></span>Titolo giusto, altro artista: metà punti</div>
-        <div class="help-item"><span class="sq sq-right" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>Indovinato!</div>
+        <div class="help-item"><span class="sq sq-wrong" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M17 7 7 17"/><path d="m7 7 10 10"/></svg></span><span data-i18n="help.wrong">Artista e brano sbagliati</span></div>
+        <div class="help-item"><span class="sq sq-artist" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 9.5c2.3-2 4.7 2 7 0s4.7-2 7 0"/><path d="M5 15.5c2.3-2 4.7 2 7 0s4.7-2 7 0"/></svg></span><span data-i18n="help.artist">Artista giusto, brano sbagliato</span></div>
+        <div class="help-item"><span class="sq sq-title" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/><circle cx="12" cy="12" r="8"/></svg></span><span data-i18n="help.title2">Titolo giusto, altro artista: metà punti</span></div>
+        <div class="help-item"><span class="sq sq-right" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span data-i18n="help.right">Indovinato!</span></div>
       </div>
-      <p class="help-foot help-tiers">Il round va dal brano più famoso al meno noto. Il colore del tasto play indica la difficoltà: <span class="tier-dot t1"></span>facile, <span class="tier-dot t2"></span>difficile, <span class="tier-dot t3"></span>molto difficile.</p>
-      <p class="help-foot">Sei tentativi per brano, da 0,1 a 30 secondi: da 1000 punti a 200. Scegli un brano dall'elenco e premi Conferma.</p>
+      <p class="help-foot help-tiers" data-i18n-html="help.tiers">Il round va dal brano più famoso al meno noto. Il colore del tasto play indica la difficoltà: <span class="tier-dot t1"></span>facile, <span class="tier-dot t2"></span>difficile, <span class="tier-dot t3"></span>molto difficile.</p>
+      <p class="help-foot" data-i18n="help.foot">Sei tentativi per brano, da 0,1 a 30 secondi: da 1000 punti a 200. Scegli un brano dall'elenco e premi Conferma.</p>
     </form>
   </dialog>
 
   <dialog id="exitDialog" class="dialog" aria-labelledby="exitTitle">
     <form method="dialog">
-      <h2 id="exitTitle">Uscire dal round?</h2>
-      <p class="help-lede">Il punteggio di questo round andrà perso.</p>
+      <h2 id="exitTitle" data-i18n="exit.title">Uscire dal round?</h2>
+      <p class="help-lede" data-i18n="exit.lede">Il punteggio di questo round andrà perso.</p>
       <div class="dialog-actions">
-        <button value="stay" class="btn btn-light" autofocus>Continua</button>
-        <button value="exit" class="btn btn-danger">Esci</button>
+        <button value="stay" class="btn btn-light" autofocus data-i18n="exit.stay">Continua</button>
+        <button value="exit" class="btn btn-danger" data-i18n="exit.go">Esci</button>
       </div>
     </form>
   </dialog>
@@ -223,6 +224,7 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <audio id="player" preload="none"></audio>
 
+  <script src="i18n.js"></script>
   <script src="data/artists.js"></script>
   <script src="data/tiers.js"></script>
   <script src="app.js"></script>

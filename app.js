@@ -24,22 +24,22 @@ const CACHE_PREFIX = "gts.artist.v2.";
 const CACHE_TTL = 1000 * 60 * 60 * 24 * 3;
 
 const ERAS = [
-  { id: "60s", label: "Anni '60", code: "6", year: [1955, 1969] },
-  { id: "70s", label: "Anni '70", code: "7", year: [1970, 1979] },
-  { id: "80s", label: "Anni '80", code: "8", year: [1980, 1989] },
-  { id: "90s", label: "Anni '90", code: "9", year: [1990, 1999] },
-  { id: "00s", label: "Anni 2000", code: "0", year: [2000, 2009] },
-  { id: "10s", label: "Anni 2010", code: "1", year: [2010, 2019] },
-  { id: "20s", label: "Anni 2020", code: "2", year: [2020, 2029] },
+  { id: "60s", get label() { return t("era.60s"); }, code: "6", year: [1955, 1969] },
+  { id: "70s", get label() { return t("era.70s"); }, code: "7", year: [1970, 1979] },
+  { id: "80s", get label() { return t("era.80s"); }, code: "8", year: [1980, 1989] },
+  { id: "90s", get label() { return t("era.90s"); }, code: "9", year: [1990, 1999] },
+  { id: "00s", get label() { return t("era.00s"); }, code: "0", year: [2000, 2009] },
+  { id: "10s", get label() { return t("era.10s"); }, code: "1", year: [2010, 2019] },
+  { id: "20s", get label() { return t("era.20s"); }, code: "2", year: [2020, 2029] },
 ];
 const GENRES = [
-  { id: "p", label: "Pop" },
-  { id: "r", label: "Rock" },
-  { id: "h", label: "Hip-hop" },
-  { id: "e", label: "Dance" },
-  { id: "s", label: "R&B" },
-  { id: "d", label: "Disco" },
-  { id: "i", label: "Italiana" },
+  { id: "p", get label() { return t("genre.p"); } },
+  { id: "r", get label() { return t("genre.r"); } },
+  { id: "h", get label() { return t("genre.h"); } },
+  { id: "e", get label() { return t("genre.e"); } },
+  { id: "s", get label() { return t("genre.s"); } },
+  { id: "d", get label() { return t("genre.d"); } },
+  { id: "i", get label() { return t("genre.i"); } },
 ];
 const SIZES = [5, 10, 20, 30];
 const YEAR_MIN = 1955;
@@ -51,8 +51,8 @@ const YEAR_MAX = new Date().getFullYear();
 const $ = (id) => document.getElementById(id);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-const fmtInt = (n) => Math.round(n).toLocaleString("it-IT");
-const fmtSec = (s) => (s < 1 ? s.toLocaleString("it-IT", { minimumFractionDigits: 1 }) : String(s)) + " s";
+const fmtInt = (n) => Math.round(n).toLocaleString(LOCALE);
+const fmtSec = (s) => (s < 1 ? s.toLocaleString(LOCALE, { minimumFractionDigits: 1 }) : String(s)) + " s";
 
 function shuffle(arr) {
   for (let i = arr.length - 1; i > 0; i--) {
@@ -382,7 +382,7 @@ function weightedOrder(songs) {
    per-song judgement of Italian recognisability, cross-checked with Deezer play counts)
    1 = facile (green) · 2 = difficile (red) · 3 = molto difficile (purple) · 0 = sconosciuto, never played
    ------------------------------------------------------------ */
-const TIER_NAME = { 1: "Facile", 2: "Difficile", 3: "Molto difficile" };
+const TIER_NAME = { get 1() { return t("tier.1"); }, get 2() { return t("tier.2"); }, get 3() { return t("tier.3"); } };
 const tierCache = new Map();
 function tierMap(artistId) {
   if (tierCache.has(artistId)) return tierCache.get(artistId);
@@ -1038,7 +1038,7 @@ function renderExcluded() {
     li.innerHTML = `<span></span><button type="button" class="token-x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>`;
     li.querySelector("span").textContent = name;
     const x = li.querySelector("button");
-    x.setAttribute("aria-label", `Rimetti ${name} nel pool`);
+    x.setAttribute("aria-label", t("setup.exRemove", name));
     x.addEventListener("click", () => { state.excluded.delete(name); renderExcluded(); updateSetup(); $("exInput").focus(); });
     return li;
   }));
@@ -1067,7 +1067,7 @@ function renderExSuggest() {
     .map((x) => x.a);
   const box = $("exSuggest");
   if (!exItems.length) {
-    box.innerHTML = '<li class="sug-empty" role="presentation">Nessun artista del catalogo con questo nome.</li>';
+    box.innerHTML = `<li class="sug-empty" role="presentation">${t("setup.exNone")}</li>`;
   } else {
     exActive = clamp(exActive, 0, exItems.length - 1);
     box.replaceChildren(...exItems.map((a, i) => {
@@ -1119,10 +1119,10 @@ function renderGenreMode() {
   if (!multi) return;
   $("genreMode").querySelectorAll(".seg-opt").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.mode === state.genreMode)));
   const names = GENRES.filter((g) => state.genres.has(g.id)).map((g) => g.label);
-  const list = names.slice(0, -1).join(", ") + (state.genreMode === "all" ? " e " : " o ") + names[names.length - 1];
+  const list = names.slice(0, -1).join(", ") + (state.genreMode === "all" ? t("setup.and") : t("setup.or")) + names[names.length - 1];
   $("genreModeNote").textContent = state.genreMode === "all"
-    ? `Solo artisti che sono insieme ${list}.`
-    : `Artisti ${list}: basta uno dei generi.`;
+    ? t("setup.genresAll", list)
+    : t("setup.genresAny", list);
 }
 
 function updateSetup() {
@@ -1133,19 +1133,19 @@ function updateSetup() {
   const yearErr = raw && !yearValid;
   $("yearInput").setAttribute("aria-invalid", String(!!yearErr));
   $("yearNote").textContent = yearErr
-    ? `Inserisci un anno tra ${YEAR_MIN} e ${YEAR_MAX}.`
-    : yearValid ? "Anno esatto attivo: i decenni selezionati vengono ignorati." : "Facoltativo. Restringe il round a un solo anno.";
+    ? t("setup.yearRange", YEAR_MIN, YEAR_MAX)
+    : yearValid ? t("setup.yearOn") : t("setup.yearOff");
   $("yearNote").classList.toggle("is-error", !!yearErr);
   $("eras").classList.toggle("is-overridden", yearValid);
 
   const { strict, adjacent } = resolvePool(currentFilters());
   const n = strict.length;
   let note;
-  const ex = state.excluded.size ? ` (${state.excluded.size} ${state.excluded.size === 1 ? "escluso" : "esclusi"})` : "";
-  if (!state.eras.size && !state.genres.size && !yearValid) note = `Nessun filtro: si pesca da ${n} artisti del catalogo${ex}.`;
-  else if (!n && !adjacent.length) note = "Nessun artista corrisponde a questa combinazione. Allarga la selezione.";
-  else if (n < 4) note = `Pool ristretto: ${n + adjacent.length} artisti. Il round potrebbe avere meno brani del previsto.`;
-  else note = `${n} artisti nel pool${adjacent.length ? `, più ${adjacent.length} di confine` : ""}${ex}.`;
+  const ex = state.excluded.size ? t("setup.excluded", state.excluded.size) : "";
+  if (!state.eras.size && !state.genres.size && !yearValid) note = t("setup.poolAll", n, ex);
+  else if (!n && !adjacent.length) note = t("setup.poolNone");
+  else if (n < 4) note = t("setup.poolSmall", n + adjacent.length);
+  else note = t("setup.pool", n, adjacent.length, ex);
   $("poolNote").textContent = note;
 
   $("startCount").textContent = state.roundSize;
@@ -1164,7 +1164,7 @@ async function startRound() {
   Player.stop();
   $("setupError").hidden = true;
   showScreen("loading");
-  $("loadingMsg").textContent = `Preparo ${state.roundSize} brani per il tuo round…`;
+  $("loadingMsg").textContent = t("load.msg", state.roundSize);
   setLoadProgress(0);
   try {
     const { songs, reserve, decoys } = await buildRound(state.roundSize, setLoadProgress);
@@ -1175,15 +1175,15 @@ async function startRound() {
     state.poolSig = poolSignature();
     resetIndex(decoys);
     remember(songs);
-    if (songs.length < state.roundSize) toast(`Trovati ${songs.length} brani su ${state.roundSize}: il pool è ristretto.`);
+    if (songs.length < state.roundSize) toast(t("load.short", songs.length, state.roundSize));
     showScreen("game");
     openSong();
   } catch (e) {
     const msg = e instanceof RateLimitError
-      ? "iTunes sta limitando le richieste. Aspetta un minuto e riprova."
+      ? t("err.rate")
       : e.message === "empty"
-        ? "Nessun brano trovato per questa combinazione. Prova ad allargare decenni o generi."
-        : "Non riesco a contattare iTunes. Controlla la connessione e riprova.";
+        ? t("err.empty")
+        : t("err.network");
     $("setupError").textContent = msg;
     $("setupError").hidden = false;
     showScreen("setup");
@@ -1212,18 +1212,18 @@ async function openSong() {
   const entry = cur();
   renderSong();
   setWindowState("loading");
-  $("barLoading").textContent = "Carico l'anteprima…";
+  $("barLoading").textContent = t("game.loading");
   let offlineWait = 0;
   for (let attempt = 0; attempt < 4; attempt++) {
     const track = await loadTrack(entry.song);
     if (token !== state.token) return;
     if (track && track.network) {
       // wait for the connection and try the same song again
-      $("barLoading").textContent = "Connessione assente: riprendo appena torna la rete…";
+      $("barLoading").textContent = t("game.offline");
       offlineWait = Math.min(offlineWait ? offlineWait * 2 : 2000, 15000);
       await waitForNetwork(offlineWait);
       if (token !== state.token) return;
-      $("barLoading").textContent = "Carico l'anteprima…";
+      $("barLoading").textContent = t("game.loading");
       attempt--;
       continue;
     }
@@ -1233,7 +1233,7 @@ async function openSong() {
       renderWave();
       renderControls();   // the play key is disabled until the preview is ready
       prefetchNext();
-      if (attempt > 0) toast("Anteprima non disponibile: ho cambiato brano.");
+      if (attempt > 0) toast(t("game.swapped"));
       $("playHint").hidden = !!load(HINT_KEY, false) || state.index > 0;
       if (matchMedia("(pointer: fine)").matches) $("guessInput").focus({ preventScroll: true });
       return;
@@ -1250,7 +1250,7 @@ async function openSong() {
   }
   // no playable replacement left: drop this song
   state.playlist.splice(state.index, 1);
-  toast("Anteprima non disponibile: brano saltato.");
+  toast(t("game.dropped"));
   if (state.index >= state.playlist.length) showResults();
   else openSong();
 }
@@ -1276,8 +1276,8 @@ function prefetchNext() {
    ------------------------------------------------------------ */
 const compact = () => matchMedia("(max-width: 620px)").matches;
 const secLabel = (s) => compact()
-  ? `${s.toLocaleString("it-IT")} s`
-  : `${s.toLocaleString("it-IT")} ${s === 1 ? "secondo" : "secondi"}`;
+  ? t("sec.short", s.toLocaleString(LOCALE))
+  : t("sec.long", s.toLocaleString(LOCALE), s === 1);
 
 const ICONS = {
   skip: '<path d="m6 7 5 5-5 5"/><path d="m13 7 5 5-5 5"/>',
@@ -1286,7 +1286,7 @@ const ICONS = {
   title: '<path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/><circle cx="12" cy="12" r="8"/>',
   right: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
 };
-const VERDICT_NAME = { wrong: "sbagliato", artist: "artista giusto", title: "titolo giusto, altro artista", right: "esatto", skip: "saltato" };
+const VERDICT_NAME = new Proxy({}, { get: (_, k) => t("verdict." + String(k)) });
 
 function renderSong() {
   const entry = cur();
@@ -1318,21 +1318,21 @@ function renderSlots() {
     li.className = "slot";
     if (!g) {
       if (i === entry.guesses.length && entry.status === "playing") li.classList.add("is-next");
-      li.setAttribute("aria-label", `Tentativo ${i + 1}: libero`);
+      li.setAttribute("aria-label", t("game.slotFree", i + 1));
       rows.push(li);
       continue;
     }
     li.dataset.verdict = g.verdict;
     li.innerHTML = `<svg class="slot-icon" viewBox="0 0 24 24" aria-hidden="true">${ICONS[g.verdict]}</svg><span class="slot-text"></span>`;
     const text = li.querySelector(".slot-text");
-    if (g.verdict === "skip") text.textContent = "Saltato";
+    if (g.verdict === "skip") text.textContent = t("game.skipped");
     else {
       text.append(g.title + " - ");
       const a = document.createElement(g.verdict === "artist" ? "mark" : "span");
       a.textContent = g.artist || "";
       text.append(a);
     }
-    li.setAttribute("aria-label", `Tentativo ${i + 1}: ${g.title ? `${g.title}, ${g.artist}, ` : ""}${VERDICT_NAME[g.verdict]}`);
+    li.setAttribute("aria-label", t("game.slotUsed", i + 1, `${g.title ? `${g.title}, ${g.artist}, ` : ""}${VERDICT_NAME[g.verdict]}`));
     rows.push(li);
   }
   $("slots").replaceChildren(...rows);
@@ -1355,8 +1355,8 @@ function renderMarker() {
   const m = $("marker");
   m.style.left = (x * 100).toFixed(2) + "%";
   m.dataset.edge = x < 0.12 ? "start" : x > 0.88 ? "end" : "mid";
-  $("markerLabel").textContent = done ? "Brano completo" : secLabel(sec);
-  $("worthLabel").textContent = done ? "Presi" : "Vale";
+  $("markerLabel").textContent = done ? t("game.full") : secLabel(sec);
+  $("worthLabel").textContent = done ? t("game.got") : t("game.worth");
   $("worthNum").textContent = fmtInt(done ? entry.points : worthOf(entry));
   $("playHint").querySelector("b").textContent = secLabel(STEPS[0]);
   paintWave();
@@ -1369,12 +1369,12 @@ function renderControls() {
   const playing = !!Player.playing;
   $("playBtn").classList.toggle("is-playing", playing);
   $("playBtn").disabled = !entry.track;
-  $("playBtn").setAttribute("aria-label", playing ? "Ferma" : done ? "Ascolta tutta l'anteprima" : `Ascolta ${secLabel(STEPS[entry.step])}`);
+  $("playBtn").setAttribute("aria-label", playing ? t("game.stop") : done ? t("game.playAll") : t("game.play", secLabel(STEPS[entry.step])));
   // one action key, three roles: Salta -> Conferma (something picked) -> Mi arrendo (last attempt)
   const btn = $("actionBtn");
   const role = state.picked ? "confirm" : entry.guesses.length >= MAX_GUESSES - 1 ? "giveup" : "skip";
   btn.dataset.role = role;
-  btn.textContent = { confirm: "Conferma", giveup: "Mi arrendo", skip: "Salta" }[role];
+  btn.textContent = t("game." + role);
   btn.classList.toggle("btn-go", role === "confirm");
   btn.classList.toggle("btn-light", role !== "confirm");
 }
@@ -1503,7 +1503,7 @@ function pick(item) {
   const entry = cur();
   if (!entry || entry.status !== "playing" || !item) return;
   if (entry.guesses.some((g) => g.tkey && g.tkey === titleKey(item.title) && artistKey(g.artist || "") === artistKey(item.artist || ""))) {
-    toast("Hai già provato questo brano.");
+    toast(t("game.tried"));
     return;
   }
   state.picked = item;
@@ -1583,19 +1583,19 @@ function renderReveal() {
   const art = $("revealArt");
   art.hidden = !s.artwork;
   art.onerror = () => { art.hidden = true; };   // no broken-image icon when the cover fails
-  if (s.artwork) { art.src = s.artwork; art.alt = `Copertina di ${s.title}`; }
+  if (s.artwork) { art.src = s.artwork; art.alt = t("game.cover", s.title); }
   $("revealTitle").textContent = s.title;
   $("revealArtist").textContent = s.artist;
   $("revealYear").textContent = s.year ? String(s.year) : "";
   const n = entry.guesses.length;
   $("revealVerdict").textContent = {
-    won: `punti · indovinato con ${secLabel(STEPS[entry.step])}${n > 1 ? `, al tentativo ${n}` : ""}`,
-    partial: "punti · titolo giusto, ma era un altro artista",
-    lost: "punti · era questo",
-    skipped: "punti · era questo",
+    won: t("game.won", secLabel(STEPS[entry.step]), n),
+    partial: t("game.partial"),
+    lost: t("game.lost"),
+    skipped: t("game.lost"),
   }[entry.status];
   $("revealPoints").textContent = entry.points ? `+${fmtInt(entry.points)}` : "0";
-  $("nextLabel").textContent = state.index >= state.playlist.length - 1 ? "Vedi il risultato" : "Prossimo brano";
+  $("nextLabel").textContent = state.index >= state.playlist.length - 1 ? t("game.toResults") : t("game.next");
 }
 
 function nextSong() {
@@ -1631,7 +1631,7 @@ function renderSuggestions() {
     const li = document.createElement("li");
     li.className = "sug-empty";
     li.setAttribute("role", "presentation");
-    li.textContent = "Nessun brano trovato. Prova con il nome dell'artista.";
+    li.textContent = t("sug.none");
     items.push(li);
   }
   sugActive = sugItems.length ? clamp(sugActive, 0, sugItems.length - 1) : -1;
@@ -1648,7 +1648,7 @@ function renderSuggestions() {
     const b = document.createElement("b");
     b.textContent = it.artist;
     li.append(b);
-    if (tried) { const t = document.createElement("small"); t.textContent = "già provato"; li.append(t); }
+    if (tried) { const tag = document.createElement("small"); tag.textContent = t("sug.tried"); li.append(tag); }
     li.addEventListener("mousedown", (e) => e.preventDefault());   // keep focus in the input
     li.addEventListener("click", () => pick(it));                  // click, not pointerdown: lets touch users scroll the list
     items.push(li);
@@ -1657,14 +1657,14 @@ function renderSuggestions() {
     const li = document.createElement("li");
     li.className = "sug-empty sug-more";
     li.setAttribute("role", "presentation");
-    li.textContent = `Altri ${hidden} brani: aggiungi una parola del titolo per trovarli.`;
+    li.textContent = t("sug.more", hidden);
     items.push(li);
   }
   if (sugLoading) {
     const li = document.createElement("li");
     li.className = "sug-loading";
     li.setAttribute("role", "presentation");
-    li.innerHTML = '<span class="spinner" aria-hidden="true"></span>Cerco su iTunes…';
+    li.innerHTML = `<span class="spinner" aria-hidden="true"></span>${t("sug.remote")}`;
     items.push(li);
   }
   const wasHidden = box.hidden;
@@ -1702,7 +1702,7 @@ function onGuessKey(e) {
   } else if (e.key === "Enter") {
     e.preventDefault();
     if (sugItems[sugActive]) pick(sugItems[sugActive]);
-    else if ($("guessInput").value.trim()) toast("Scegli un brano dall'elenco.");
+    else if ($("guessInput").value.trim()) toast(t("game.pickFromList"));
   } else if (e.key === "Escape") {
     if (!$("suggestions").hidden) { e.preventDefault(); closeSuggestions(); }
   }
@@ -1712,12 +1712,12 @@ function onGuessKey(e) {
    Results
    ------------------------------------------------------------ */
 const RANKS = [
-  [0.9, "Juke-box umano"],
-  [0.7, "Orecchio d'oro"],
-  [0.5, "Habitué della radio"],
-  [0.3, "Fischietta sotto la doccia"],
-  [0.0001, "Ascoltatore distratto"],
-  [0, "Ancora da sintonizzare"],
+  [0.9, "rank.0"],
+  [0.7, "rank.1"],
+  [0.5, "rank.2"],
+  [0.3, "rank.3"],
+  [0.0001, "rank.4"],
+  [0, "rank.5"],
 ];
 function showResults() {
   Player.stop();
@@ -1727,21 +1727,21 @@ function showResults() {
   const max = list.length * MAX_POINTS;
   const ratio = max ? total / max : 0;
   $("finalScore").textContent = fmtInt(total);
-  $("finalMax").textContent = `su ${fmtInt(max)}`;
-  $("finalRank").textContent = RANKS.find(([r]) => ratio >= r)[1];
+  $("finalMax").textContent = t("res.of", fmtInt(max));
+  $("finalRank").textContent = t(RANKS.find(([r]) => ratio >= r)[1]);
   $("summaryHead").dataset.tone = ratio >= 0.55 ? "good" : ratio >= 0.25 ? "mid" : "bad";
 
   const solved = list.filter((e) => e.status === "won" || e.status === "partial");
   const fastest = list.filter((e) => e.status === "won").reduce((m, e) => Math.min(m, STEPS[e.step]), Infinity);
-  $("statWon").textContent = `${solved.length} su ${list.length}`;
-  $("statFast").textContent = Number.isFinite(fastest) ? fmtSec(fastest) : "nessuno";
+  $("statWon").textContent = t("res.won", solved.length, list.length);
+  $("statFast").textContent = Number.isFinite(fastest) ? fmtSec(fastest) : t("res.noFast");
 
   const best = load(BEST_KEY, {});
   const prev = best[state.poolSig];
   if ((prev == null || total > prev) && total > 0) { best[state.poolSig] = total; store(BEST_KEY, best); }
   $("statBest").textContent = prev == null
-    ? (total > 0 ? "primo record su questo pool" : "nessun record ancora")
-    : total > prev ? `nuovo record (prima ${fmtInt(prev)})` : `record su questo pool: ${fmtInt(prev)}`;
+    ? (total > 0 ? t("res.firstBest") : t("res.noBest"))
+    : total > prev ? t("res.newBest", fmtInt(prev)) : t("res.best", fmtInt(prev));
 
   // distribution: solved at attempt 1..6, X = not solved
   const buckets = Array(MAX_GUESSES + 1).fill(0);
@@ -1756,7 +1756,7 @@ function showResults() {
     const bar = li.querySelector(".dist-bar");
     bar.style.setProperty("--w", n ? Math.max(0.06, n / top) : 0);
     bar.style.setProperty("--i", i);
-    li.setAttribute("aria-label", `${i === MAX_GUESSES ? "Non indovinati" : `Al tentativo ${i + 1}`}: ${n}`);
+    li.setAttribute("aria-label", `${i === MAX_GUESSES ? t("res.missed") : t("res.atAttempt", i + 1)}: ${n}`);
     return li;
   }));
 
@@ -1784,7 +1784,7 @@ function showResults() {
       return c;
     }));
     li.querySelector(".recap-how").textContent = e.status === "won" ? fmtSec(STEPS[e.step])
-      : e.status === "partial" ? "solo titolo" : e.status === "lost" ? "mancato" : "rivelato";
+      : e.status === "partial" ? t("res.onlyTitle") : e.status === "lost" ? t("res.lost") : t("res.revealed");
     li.querySelector(".recap-pts").textContent = e.points ? fmtInt(e.points) : "0";
     return li;
   }));
@@ -1799,11 +1799,11 @@ function cellsFor(e) {
 }
 const EMOJI = { skip: "⬜", wrong: "🟥", artist: "🟨", title: "🟦", right: "🟩", unused: "⬛" };
 function poolLabel() {
-  if (state.customYear) return `Anno ${state.customYear}`;
+  if (state.customYear) return t("res.year", state.customYear);
   const parts = [];
   if (state.eras.size) parts.push(ERAS.filter((e) => state.eras.has(e.id)).map((e) => e.label).join(", "));
   if (state.genres.size) parts.push(GENRES.filter((g) => state.genres.has(g.id)).map((g) => g.label).join(genreAll() ? " + " : ", "));
-  return parts.join(" · ") || "Tutto il catalogo";
+  return parts.join(" · ") || t("res.everything");
 }
 function shareText() {
   const list = state.playlist;
@@ -1812,17 +1812,17 @@ function shareText() {
     rows.push(list.slice(i, i + 2).map((e) => cellsFor(e).map((v) => EMOJI[v]).join("")).join("  "));
   }
   const total = totalPoints();
-  return `Guess the Song · ${poolLabel()} · ${list.length} brani\n\n${rows.join("\n")}\n\nPunteggio ${fmtInt(total)}/${fmtInt(list.length * MAX_POINTS)} · ${$("finalRank").textContent}`;
+  return t("res.shareText", poolLabel(), list.length, rows.join("\n"), fmtInt(total), fmtInt(list.length * MAX_POINTS), $("finalRank").textContent);
 }
 async function share() {
   const text = shareText();
   try {
     if (navigator.share && matchMedia("(pointer: coarse)").matches) { await navigator.share({ text }); return; }
     await navigator.clipboard.writeText(text);
-    toast("Risultato copiato negli appunti.");
+    toast(t("res.copied"));
   } catch (e) {
     if (e && e.name === "AbortError") return;
-    toast("Copia non riuscita.");
+    toast(t("res.copyFail"));
   }
 }
 
@@ -1832,7 +1832,7 @@ async function share() {
 function askExit() {
   const d = $("exitDialog");
   if (typeof d.showModal === "function") d.showModal();
-  else if (confirm("Uscire dal round? I progressi andranno persi.")) exitRound();
+  else if (confirm(t("exit.confirm"))) exitRound();
 }
 // Dialogs close with a short exit animation (100 ms) instead of vanishing.
 function closeDialog(d, value) {
@@ -1857,7 +1857,7 @@ function exitRound() {
    Wire up
    ------------------------------------------------------------ */
 function init() {
-  if (!Array.isArray(window.ARTISTS)) { document.body.textContent = "Catalogo mancante (data/artists.js)."; return; }
+  if (!Array.isArray(window.ARTISTS)) { document.body.textContent = t("err.catalog"); return; }
   window.ARTISTS = window.ARTISTS.map(([n, g, d, id]) => ({ n, g, d, id }));
   renderSetup();
   $("yearInput").min = YEAR_MIN;
